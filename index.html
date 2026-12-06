@@ -1,338 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="ember" data-mode="dark" data-style="editorial" data-font="bold" data-radius="soft" data-filter="color" data-projects="scroll" data-cursor="on" data-grain="on" data-motion="on">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dhawal Singadia — Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhawal Singadia — Software Development Engineer</title>
+<meta name="description" content="Dhawal Singadia builds ERP systems, Flutter apps and deep learning models. Building enterprise software and mobile apps at Inventeam Solutions. Based in Mumbai.">
+<meta name="theme-color" content="#0f0c0b">
+<meta property="og:title" content="Dhawal Singadia — Software Development Engineer">
+<meta property="og:description" content="Enterprise software, Flutter apps and applied machine learning. Based in Mumbai.">
+<meta property="og:image" content="img/me.jpg">
+<link rel="preload" as="image" href="img/me.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
+<div class="pre" id="pre"><span class="pn" id="pn">0</span><span class="pt">Dhawal Singadia</span></div>
+<div class="bar" id="bar"></div>
+<div class="cur" id="cur"></div>
+<div class="toast" id="toast" role="status"></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
 
-  <!-- Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-
-  <!-- Background grid -->
-  <div class="bg-grid"></div>
-
-  <!-- NAV -->
-  <nav class="nav" id="nav">
-    <div class="nav-logo">DS</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="https://drive.google.com/uc?export=download&id=1RkirnMP-HkNuL_pOLnJISboXCjY3vGEy" target="_blank" class="btn-primary" download> Download Resume </a>
-        
-      </li>
-    </ul>
-    <button class="nav-toggle" id="navToggle">
-      <span></span><span></span><span></span>
+<header class="top">
+  <a href="#hero" class="logo">Dhawal S.</a>
+  <span class="clock">Mumbai · <b id="clock"></b></span>
+  <div class="setwrap">
+    <button class="gear" id="gear" aria-label="Open settings" aria-expanded="false" data-mag>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-tag reveal">
-        <span class="mono">M.Sc. Computer Science · Software Development Engineer Intern</span>
-      </div>
-      <h1 class="hero-name reveal">
-        <span class="line">Dhawal</span>
-        <span class="line accent">Singadia</span>
-      </h1>
-      <p class="hero-sub reveal">
-        Full stack developer with hands-on experience in MERN stack and AI/ML systems.
-        Currently working as a Software Development Engineer Intern, building and improving
-        production-grade applications and contributing to real-world software solutions.
-      </p>
-      <div class="hero-cta reveal">
-        <a href="#research" class="btn-primary">View Research</a>
-        <a href="#contact" class="btn-ghost">Get In Touch</a>
-      </div>
+    <div class="menu" id="menu" role="dialog" aria-label="Settings">
+      <h4>Settings <button id="reset">Reset</button></h4>
+      <div class="g"><label>Theme</label><div class="o sw" data-k="theme"><button data-v="ember" style="--s:hsl(18 95% 58%)" title="Ember" aria-label="Ember"></button><button data-v="violet" style="--s:hsl(265 95% 66%)" title="Violet" aria-label="Violet"></button><button data-v="ocean" style="--s:hsl(195 95% 55%)" title="Ocean" aria-label="Ocean"></button><button data-v="mint" style="--s:hsl(155 80% 50%)" title="Mint" aria-label="Mint"></button><button data-v="rose" style="--s:hsl(335 90% 62%)" title="Rose" aria-label="Rose"></button><button data-v="mono" style="--s:#ddd" title="Mono" aria-label="Mono"></button></div></div>
+      <div class="g"><label>Custom accent</label><div class="o"><input type="color" id="accent" value="#ff6a2b" aria-label="Accent colour"><button id="accOff">Use theme colour</button></div></div>
+      <div class="g"><label>Mode</label><div class="o" data-k="mode"><button data-v="dark">Dark</button><button data-v="light">Light</button><button data-v="auto">Auto</button></div></div>
+      <div class="g"><label>Surface style</label><div class="o" data-k="style"><button data-v="editorial">Editorial</button><button data-v="glass">Glass</button><button data-v="brutal">Brutal</button><button data-v="solid">Solid</button></div></div>
+      <div class="g"><label>Typeface</label><div class="o" data-k="font"><button data-v="bold">Poster</button><button data-v="grotesk">Grotesk</button><button data-v="serif">Serif</button><button data-v="syne">Syne</button><button data-v="mono">Mono</button></div></div>
+      <div class="g"><label>Corners</label><div class="o" data-k="radius"><button data-v="sharp">Sharp</button><button data-v="soft">Soft</button><button data-v="pill">Round</button></div></div>
+      <div class="g"><label>Projects layout</label><div class="o" data-k="projects"><button data-v="scroll">Horizontal scroll</button><button data-v="grid">Grid</button></div></div>
+      <div class="g"><label>Photo filter</label><div class="o" data-k="filter"><button data-v="color">Colour</button><button data-v="bw">B&amp;W</button><button data-v="duo">Duotone</button></div></div>
+      <div class="g"><label>Effects</label><div class="o tg"><button data-t="cursor">Cursor</button><button data-t="grain">Film grain</button><button data-t="motion">Motion</button></div></div>
     </div>
+  </div>
+</header>
 
-    <div class="hero-visual">
-      <div class="hero-card reveal-right">
-        <div class="stat-row">
-          <div class="stat">
-            <span class="stat-num" data-target="92.83">0</span><span class="stat-unit">%</span>
-            <span class="stat-label">Model Accuracy</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num" data-target="90.59">0</span><span class="stat-unit">%</span>
-            <span class="stat-label">F1 Score</span>
-          </div>
-        </div>
-        <div class="model-chip">
-          <span class="chip-dot"></span>
-          <span>CNN-BiLSTM · Deep Learning</span>
-        </div>
-        <div class="arch-viz">
-          <div class="arch-block">Input</div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-block active">CNN</div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-block active">BiLSTM</div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-block">Output</div>
-        </div>
-      </div>
+<main>
+<section class="hero" id="hero" data-label="Intro">
+  <figure class="ph hp" id="hp"><img src="img/me.jpg" width="717" height="960" fetchpriority="high" decoding="async" alt="Portrait of Dhawal Singadia"></figure>
+  <h1><span class="ln split">Dhawal</span><span class="ln split r">Singadia</span></h1>
+  <div class="hb">
+    <div>
+      <p class="intro">Software Development Engineer building <b>ERP systems</b>, <b>Flutter apps</b> and <b>deep learning</b> models. From client requirements to production.</p>
+      <div class="hl"><a class="pbtn" href="https://play.google.com/store/apps/details?id=in.inventeam.fss_pro" target="_blank" rel="noopener" data-mag>▶ My app on Google Play</a><a href="https://www.linkedin.com/in/dhawal-singadia-5022b5218/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SingadiaDhawal" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-  </section>
+    <a href="#about" class="scroll" data-mag>Scroll<span></span></a>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-label reveal"><span class="mono">01 / About</span></div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <h2>Full-stack developer, Mumbai-based.</h2>
-          <p>
-            I have completed my <strong>M.Sc. Computer Science</strong> from SVKM's Mithibai College, Mumbai.
-            Currently working as a <strong>Software Development Engineer Intern at Inventeam Solutions</strong>,
-            contributing to real-world production systems.
-          </p>
-          <p>
-            My work focuses on full-stack web development using MERN technologies along with AI/ML implementations.
-            I enjoy building scalable systems, solving practical problems, and improving application performance.
-          </p>
-          <div class="about-links">
-            <a href="https://github.com/SingadiaDhawal" target="_blank" class="about-link">
-              SingadiaDhawal
-            </a>
-          </div>
-        </div>
+<div class="strip"><div class="mq" data-dir="-1"><span>Frappe / ERPNext</span><span>Flutter</span><span>Python</span><span>Deep learning</span><span>REST APIs</span><span>React</span><span>Frappe / ERPNext</span><span>Flutter</span><span>Python</span><span>Deep learning</span><span>REST APIs</span><span>React</span></div></div>
 
-        <div class="about-details reveal-right">
-          <div class="detail-card">
-            <div class="detail-icon">🎓</div>
-            <div>
-              <strong>M.Sc. Computer Science</strong>
-              <span>Completed · Mithibai College</span>
-            </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">💼</div>
-            <div>
-              <strong>Software Development Engineer Intern</strong>
-              <span>Inventeam Solutions</span>
-            </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">📍</div>
-            <div>
-              <strong>Mumbai, India</strong>
-              <span>Open to opportunities</span>
-            </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">💡</div>
-            <div>
-              <strong>Interests</strong>
-              <span>Full Stack · AI/ML · Systems</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="about sec" id="about" data-label="About">
+  <p class="lead" id="lead">I turn messy business processes into software people actually use. At Inventeam Solutions I architect Frappe and ERPNext applications, built the Field Sales Staff Pro app now live on Google Play, and automate approvals with Python and JavaScript. My M.Sc. research taught a CNN-BiLSTM model to spot deepfakes.</p>
+  <div class="stats">
+    <div class="st"><b data-to="92.83" data-d="2">0</b><em>%</em><small>Deepfake detection accuracy</small></div>
+    <div class="st"><b data-to="90.59" data-d="2">0</b><em>%</em><small>Macro F1 on FakeAVCeleb</small></div>
+    <div class="st"><b data-to="8.43" data-d="2">0</b><em>/10</em><small>M.Sc. CGPA</small></div>
+    <div class="st"><b data-to="9.38" data-d="2">0</b><em>/10</em><small>B.Sc. IT CGPA</small></div>
+  </div>
+</section>
+
+<section class="play sec" id="play" data-label="Live app">
+  <div class="pf">
+    <img class="ico" src="https://play-lh.googleusercontent.com/lRuWxVBE4FbwALIOjSG1s-mHHgj_xuXCp5v80BFtsv8ZDMLjPg8NALsimHhZLcRwLhlXE81Lvod-D63miXHHq7o=s160" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Field Sales Staff Pro app icon" onerror="this.style.display='none'">
+    <div class="pi">
+      <small>Live on Google Play · built at Inventeam Solutions</small>
+      <h2>Field Sales Staff Pro</h2>
+      <p>A mobile app for field sales teams. Manage customers and leads, create sales orders, email invoices, log client visits and expenses, and mark attendance, all from the field.</p>
+      <div class="hl"><a class="pbtn" href="https://play.google.com/store/apps/details?id=in.inventeam.fss_pro" target="_blank" rel="noopener" data-mag>Get it on Google Play</a><a href="https://inventeam.in" target="_blank" rel="noopener">Inventeam Solutions</a></div>
     </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section class="section dark-section" id="research">
-    <div class="container">
-      <div class="section-label reveal"><span class="mono">02 / Research</span></div>
-      <h2 class="section-title reveal">Academic Work</h2>
-
-      <div class="research-hero reveal">
-        <div class="research-header">
-          <div class="research-badge">M.Sc. Dissertation</div>
-          <h3>Deepfake Detection Using CNN and Bidirectional Temporal Modeling</h3>
-          <p>
-            Developed a deep learning model using CNN and BiLSTM trained on the FakeAVCeleb dataset.
-            Focused on extracting spatial and temporal features for accurate video classification.
-          </p>
-        </div>
-        <div class="metrics-grid">
-          <div class="metric-tile">
-            <span class="metric-big">92.83%</span>
-            <span class="metric-name">Accuracy</span>
-          </div>
-          <div class="metric-tile">
-            <span class="metric-big">91.22%</span>
-            <span class="metric-name">Balanced Accuracy</span>
-          </div>
-          <div class="metric-tile">
-            <span class="metric-big">90.59%</span>
-            <span class="metric-name">Macro F1</span>
-          </div>
-          <div class="metric-tile">
-            <span class="metric-big">60</span>
-            <span class="metric-name">Epochs</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="research-details reveal">
-        <div class="detail-col">
-          <h4>Architecture</h4>
-          <ul>
-            <li>CNN for spatial feature extraction</li>
-            <li>Bidirectional LSTM for temporal modeling</li>
-            <li>Frame preprocessing and normalization</li>
-            <li>Video-level prediction aggregation</li>
-          </ul>
-        </div>
-        <div class="detail-col">
-          <h4>Dataset</h4>
-          <ul>
-            <li>FakeAVCeleb dataset</li>
-            <li>Balanced video samples</li>
-            <li>Training and testing split</li>
-            <li>Frame-based processing pipeline</li>
-          </ul>
-        </div>
-        <div class="detail-col">
-          <h4>Tooling</h4>
-          <ul>
-            <li>PyTorch · OpenCV</li>
-            <li>Google Colab</li>
-            <li>Matplotlib</li>
-            <li>Python</li>
-          </ul>
-        </div>
-      </div>
+  </div>
+  <div class="pf moksh-card">
+    <img class="ico" src="https://play-lh.googleusercontent.com/pcsb/AEecphbVch3j0Oo2Tj3mDci2itOuYMOs-12RfBD3YTXox8Q9lm7y6GI_-0AXK6uSvii8qC6tMDd-LD90OyhuWdQkvSbWLAAx5w=w240-h480-rw" srcset="https://play-lh.googleusercontent.com/pcsb/AEecphbVch3j0Oo2Tj3mDci2itOuYMOs-12RfBD3YTXox8Q9lm7y6GI_-0AXK6uSvii8qC6tMDd-LD90OyhuWdQkvSbWLAAx5w=w480-h960-rw 2x" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Moksh QC app icon" onerror="this.style.display='none'">
+    <div class="pi">
+      <small>Google Play · built at Inventeam Solutions</small>
+      <h2>Moksh QC</h2>
+      <p>A shop-floor quality inspection app for Moksh Precision. Inspectors record part measurements, check readings against defined tolerances, track inspection status, and open shareable PDF reports.</p>
+      <div class="hl"><a class="pbtn" href="https://play.google.com/store/apps/details?id=in.inventeam.moksh" target="_blank" rel="noopener" data-mag>View on Google Play</a><span class="app-note">Quality control · Mobile workflow</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-label reveal"><span class="mono">03 / Projects</span></div>
-      <h2 class="section-title reveal">Projects</h2>
-
-      <div class="projects-grid">
-
-        <div class="project-card reveal">
-          <div class="project-tag">AI / ML</div>
-          <h3>Deepfake Detection System</h3>
-          <p>
-            Built a CNN-BiLSTM deep learning model for detecting fake videos
-            using PyTorch and computer vision techniques.
-          </p>
-          <div class="project-tech">
-            <span>Python</span><span>PyTorch</span><span>OpenCV</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-tag">Full Stack</div>
-          <h3>Airline Management System</h3>
-          <p>
-            Developed a database-driven airline booking system supporting ticket booking,
-            search, and cancellation operations.
-          </p>
-          <div class="project-tech">
-            <span>Java</span><span>MySQL</span><span>JavaScript</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-tag">Frontend</div>
-          <h3>Hotstar UI Clone</h3>
-          <p>
-            Built a responsive interface using React.js with reusable components
-            replicating a streaming platform UI.
-          </p>
-          <div class="project-tech">
-            <span>ReactJS</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-        </div>
-
-      </div>
+<section class="hs" id="work" data-label="Work">
+  <div class="stick">
+    <h2 class="sh">Selected work</h2>
+    <div class="ht" id="ht">
+      <article class="pc"><div class="vis has-app-ico"><img class="ico card-ico" src="https://play-lh.googleusercontent.com/lRuWxVBE4FbwALIOjSG1s-mHHgj_xuXCp5v80BFtsv8ZDMLjPg8NALsimHhZLcRwLhlXE81Lvod-D63miXHHq7o=s160" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Field Sales Staff Pro app icon" onerror="this.style.display='none'"></div><div class="inf"><small>2026 · Live on Google Play</small><h3>Field Sales Staff Pro</h3><p>Lead capture, enquiries and live order booking, with GPS-verified check-ins and face-verified attendance. Works offline and syncs when back online.</p><div class="tg2"><span>Flutter</span><span>Dart</span><span>InsightFace</span></div><a class="lk" href="https://play.google.com/store/apps/details?id=in.inventeam.fss_pro" target="_blank" rel="noopener">View on Google Play ↗</a></div></article>
+      <article class="pc"><div class="vis has-app-ico"><img class="ico card-ico" src="https://play-lh.googleusercontent.com/pcsb/AEecphbVch3j0Oo2Tj3mDci2itOuYMOs-12RfBD3YTXox8Q9lm7y6GI_-0AXK6uSvii8qC6tMDd-LD90OyhuWdQkvSbWLAAx5w=w240-h480-rw" srcset="https://play-lh.googleusercontent.com/pcsb/AEecphbVch3j0Oo2Tj3mDci2itOuYMOs-12RfBD3YTXox8Q9lm7y6GI_-0AXK6uSvii8qC6tMDd-LD90OyhuWdQkvSbWLAAx5w=w480-h960-rw 2x" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Moksh QC app icon" onerror="this.style.display='none'"></div><div class="inf"><small>2026 · Google Play</small><h3>Moksh QC</h3><p>Shop-floor quality inspections with guided measurement entry, instant tolerance checks, inspection status, searchable records and PDF reports.</p><div class="tg2"><span>Flutter</span><span>Quality control</span><span>Mobile UX</span></div><a class="lk" href="https://play.google.com/store/apps/details?id=in.inventeam.moksh" target="_blank" rel="noopener">View on Google Play ↗</a></div></article>
+      <article class="pc"><div class="vis"><b>ERP</b></div><div class="inf"><small>2026 – present</small><h3>Enterprise ERP apps</h3><p>Custom Frappe and ERPNext modules, database triggers, multi-stage approvals and strict validations that cut manual data-entry errors.</p><div class="tg2"><span>Frappe</span><span>ERPNext</span><span>Python</span><span>JavaScript</span></div></div></article>
+      <article class="pc"><div class="vis"><b>92.83%</b></div><div class="inf"><small>Oct 2025 – Apr 2026</small><h3>Deepfake Detection</h3><p>CNN frame features, BiLSTM temporal modelling and SE attention. 90.59% macro F1 on the FakeAVCeleb v1.2 benchmark.</p><div class="tg2"><span>PyTorch</span><span>CNN</span><span>BiLSTM</span></div></div></article>
+      <article class="pc"><div class="vis"><b>0 edits</b></div><div class="inf"><small>Oct 2024 – May 2025</small><h3>AI YouTube Shorts Engine</h3><p>Gemini writes the script, text-to-speech voices it, and the visuals assemble into publish-ready shorts with no manual editing.</p><div class="tg2"><span>Python</span><span>Gemini API</span><span>TTS</span></div></div></article>
+      <article class="pc"><div class="vis"><b>PNR</b></div><div class="inf"><small>Jan – Apr 2023</small><h3>Airline Management System</h3><p>Flight scheduling, seat booking, tickets and PNR lookup, with role-based access and normalised MySQL schemas for safe concurrent bookings.</p><div class="tg2"><span>Java</span><span>MySQL</span><span>JDBC</span></div></div></article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SKILLS -->
-  <section class="section dark-section" id="skills">
-    <div class="container">
-      <div class="section-label reveal"><span class="mono">04 / Skills</span></div>
-      <h2 class="section-title reveal">Technical Stack</h2>
+<section class="exp sec" id="experience" data-label="Experience">
+  <h2 class="sh">Experience</h2>
+  <div class="row open"><button class="rh" aria-expanded="true"><h3>Software Development Engineer</h3><span>Inventeam Solutions · 2026 – now</span></button><div class="rb"><ul><li>Built and shipped Field Sales Staff Pro, a Flutter app on Google Play for field sales teams.</li><li>Customize enterprise apps with Python, JavaScript and Frappe/ERPNext.</li><li>Fix production bottlenecks across UI, SQL queries and API payloads.</li><li>Lead client requirement gathering, UAT and technical training.</li></ul></div></div>
+  <div class="row"><button class="rh" aria-expanded="false"><h3>M.Sc. Computer Science</h3><span>Mithibai College · 2024 – 2026</span></button><div class="rb"><ul><li>CGPA 8.43 / 10.</li><li>Dissertation on spatiotemporal deepfake detection using CNN, BiLSTM and SE attention.</li></ul></div></div>
+  <div class="row"><button class="rh" aria-expanded="false"><h3>B.Sc. Information Technology</h3><span>Usha Pravin Gandhi College · 2020 – 2023</span></button><div class="rb"><ul><li>CGPA 9.38 / 10.</li><li>Certificate: Tools and Techniques for Data Analysis (July 2023).</li></ul></div></div>
+</section>
 
-      <div class="skills-grid">
+<section class="skills sec" id="skills" data-label="Skills">
+  <div class="mq big" data-dir="-1"><span>Python</span><span>Dart</span><span>JavaScript</span><span>SQL</span><span>Java</span><span>Python</span><span>Dart</span><span>JavaScript</span><span>SQL</span><span>Java</span></div>
+  <div class="mq big out" data-dir="1"><span>Frappe</span><span>ERPNext</span><span>Flutter</span><span>React</span><span>Node.js</span><span>Frappe</span><span>ERPNext</span><span>Flutter</span><span>React</span><span>Node.js</span></div>
+  <div class="sg">
+    <div><h4>Backend</h4><p>Frappe, ERPNext, Node.js, Express, Flask, REST APIs</p></div>
+    <div><h4>Data</h4><p>MySQL, MariaDB, MongoDB, Firebase</p></div>
+    <div><h4>AI / ML</h4><p>PyTorch, TensorFlow, OpenCV, InsightFace, Gemini, Ollama</p></div>
+    <div><h4>DevOps</h4><p>Git, Docker, Kubernetes, Nginx, Linux, Postman</p></div>
+  </div>
+</section>
 
-        <div class="skill-group reveal">
-          <h4>Languages</h4>
-          <div class="skill-tags">
-            <span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <h4>Web Technologies</h4>
-          <div class="skill-tags">
-            <span>HTML</span><span>CSS</span><span>React.js</span><span>Node.js</span><span>Express.js</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <h4>Databases</h4>
-          <div class="skill-tags">
-            <span>MongoDB</span><span>MySQL</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <h4>AI / ML</h4>
-          <div class="skill-tags">
-            <span>PyTorch</span><span>CNN</span><span>BiLSTM</span><span>Deep Learning</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <h4>Tools & Platforms</h4>
-          <div class="skill-tags">
-            <span>Git</span><span>Firebase</span><span>AWS</span><span>Postman</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container contact-container">
-      <div class="section-label reveal"><span class="mono">05 / Contact</span></div>
-      <h2 class="section-title reveal">Let's Connect</h2>
-
-      <div class="contact-links reveal">
-        <a href="mailto:dsingadia1@gmail.com" class="contact-card">
-          <span>Email</span>
-          <small>dsingadia1@gmail.com</small>
-        </a>
-        <a href="https://github.com/SingadiaDhawal" target="_blank" class="contact-card">
-          <span>GitHub</span>
-          <small>SingadiaDhawal</small>
-        </a>
-        <a href="https://www.linkedin.com/in/dhawal-singadia-5022b5218" target="_blank" class="contact-card">
-          <span>LinkedIn</span>
-          <small>Connect professionally</small>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <span class="mono">© 2026 Dhawal Singadia · Mumbai, India</span>
-    <span class="mono">Built from scratch · No templates</span>
-  </footer>
-
-  <script src="script.js"></script>
+<section class="ct sec" id="contact" data-label="Contact">
+  <h2 class="huge">Let's build something.</h2>
+  <button class="mail" id="mail" data-mag aria-label="Copy email address">dsingadia1@gmail.com</button>
+  <div class="soc"><a href="mailto:dsingadia1@gmail.com">Send email</a><a href="https://www.linkedin.com/in/dhawal-singadia-5022b5218/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SingadiaDhawal" target="_blank" rel="noopener">GitHub</a><a href="https://play.google.com/store/apps/details?id=in.inventeam.fss_pro" target="_blank" rel="noopener">Field Sales Staff Pro</a><a href="https://play.google.com/store/apps/details?id=in.inventeam.moksh" target="_blank" rel="noopener">Moksh QC</a><a href="https://drive.google.com/uc?export=download&id=1RkirnMP-HkNuL_pOLnJISboXCjY3vGEy" download>Résumé</a></div>
+  <footer><span>© 2026 Dhawal Singadia</span><a href="#hero">Back to top ↑</a></footer>
+</section>
+</main>
+<script src="script.js" defer></script>
 </body>
 </html>
