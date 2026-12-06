@@ -63,30 +63,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .o button.on{background:var(--a);color:var(--on);border-color:var(--a)}
 .sw button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--s)}.sw button.on{outline:3px solid var(--fg);outline-offset:2px}
 .o input[type=color]{width:42px;height:34px;border:0;background:none;padding:0}
-.ph3 button{width:46px;height:58px;padding:0;overflow:hidden;border-radius:10px}.ph3 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 
 /* ===== Hero ===== */
 .hero{position:relative;min-height:100svh;padding:110px clamp(18px,4vw,56px) 36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.hero h1{position:relative;z-index:3;font-size:var(--ds);color:#fff;mix-blend-mode:difference;margin-top:6vh;pointer-events:none}
-.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln.r{text-align:right}
+.hero h1{position:relative;z-index:3;font-size:var(--ds);color:var(--fg);margin-top:6vh;pointer-events:none}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln.r{text-align:right;color:var(--a)}
 .ch{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.9,.1,1);transition-delay:calc(var(--i)*55ms + .5s)}
 .ready .ch{transform:none}
-.hp{position:absolute;z-index:2;left:54%;bottom:0;width:min(30vw,410px);min-width:220px;aspect-ratio:4/5;translate:-50% 0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .7s}
-.ready .hp{clip-path:inset(0)}
-.hp img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform-origin:50% 20%}
 .hb{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .intro{max-width:34ch;font-size:1.1rem;color:var(--mut)}.intro b{color:var(--fg);font-weight:500}
 .scroll{display:flex;align-items:center;gap:12px;font-size:.85rem}
 .scroll span{width:1px;height:54px;background:var(--fg);transform-origin:top;animation:sc 2s ease-in-out infinite}
 @keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-/* ===== Photos (filter + duotone) ===== */
-.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg2);margin:0}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .5s}
-.ph::after{content:"";position:absolute;inset:0;background:var(--a);mix-blend-mode:color;opacity:0;transition:opacity .5s;pointer-events:none}
-[data-filter=bw] .ph img{filter:grayscale(1) contrast(1.1)}
-[data-filter=duo] .ph img{filter:grayscale(1) contrast(1.25)}
-[data-filter=duo] .ph::after{opacity:1}
 
 /* ===== Marquee ===== */
 .strip{border-block:1px solid var(--line);overflow:hidden;padding:18px 0}
@@ -101,8 +89,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .lead{font:var(--dw) clamp(1.6rem,4vw,3.4rem)/1.2 var(--fd);text-transform:none;letter-spacing:-.02em;max-width:24em}
 [data-font=bold] .lead{font-family:var(--fb);font-weight:500}
 .lead .w{opacity:.18;transition:opacity .3s}.lead .w.on{opacity:1}
-.abt{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);margin-top:clamp(50px,8vw,110px);align-items:center}
-.ap{aspect-ratio:4/5}.ap img{height:115%;object-position:50% 10%}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .st{background:var(--sbg);border:var(--sbd);box-shadow:var(--ssh);backdrop-filter:var(--sbf);border-radius:var(--r);padding:28px}
 .st b{font:var(--dw) clamp(2.6rem,5vw,4.4rem) var(--fd);color:var(--a)}.st em{font-style:normal;color:var(--a);font-size:1.4rem}
@@ -144,12 +130,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:60px clamp(18px,4vw,56px) 0;max-width:1500px;margin:0 auto}
 .sg h4{font-size:1.4rem;color:var(--a);margin-bottom:8px}.sg p{color:var(--mut)}
 
-/* ===== Gallery accordion ===== */
-.gr{display:flex;gap:14px;height:min(70vh,560px)}
-.gr .ph{flex:1;transition:flex .7s cubic-bezier(.2,.8,.2,1)}
-.gr .ph:hover{flex:3.2}.gr .ph:hover img{transform:scale(1.05)}
-.gr img{object-position:50% 20%}
-
 /* ===== Contact ===== */
 .huge{font-size:clamp(3rem,11vw,10rem);margin-bottom:5vw}
 .mail{display:inline-block;font:var(--dw) clamp(1.3rem,4vw,3.4rem) var(--fd);text-transform:none;letter-spacing:-.02em;background:linear-gradient(var(--a),var(--a)) 0 100%/0 3px no-repeat;transition:background-size .5s,color .3s;padding-bottom:6px}
@@ -166,17 +146,16 @@ footer{display:flex;justify-content:space-between;margin-top:clamp(70px,12vw,150
 /* ===== Reveal ===== */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 [data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after{animation:none!important;transition:none!important}
-[data-motion=off] .rv{opacity:1;transform:none}[data-motion=off] .ch{transform:none}[data-motion=off] .hp{clip-path:none}[data-motion=off] .pre{display:none}
+[data-motion=off] .rv{opacity:1;transform:none}[data-motion=off] .ch{transform:none}[data-motion=off] .pre{display:none}
 @media(prefers-reduced-motion:reduce){.ch{transform:none}.rv{opacity:1;transform:none}.scroll span{animation:none}}
 
 /* ===== Responsive ===== */
 @media(max-width:900px){
-  .clock,.dots{display:none}.abt{grid-template-columns:1fr}.ap{max-width:420px}
+  .clock,.dots{display:none}
   .hs{height:auto!important}.stick{position:static;height:auto;display:block;padding:100px 18px 0}.stick .sh{padding:0}
   .ht{width:auto;padding:0;flex-direction:column;transform:none!important}
   .pc{width:100%;height:auto;grid-template-columns:1fr}.vis{min-height:200px}
-  .hero h1{font-size:min(var(--ds),19vw)}.hp{width:62vw}
-  .gr{flex-direction:column;height:auto}.gr .ph{flex:none;height:300px}.gr .ph:hover{flex:none}
+  .hero h1{font-size:min(var(--ds),19vw)}
 }
 
 /* ===== v3 additions: speed, UX, Play Store app ===== */
@@ -197,26 +176,9 @@ footer{display:flex;justify-content:space-between;margin-top:clamp(70px,12vw,150
 .exp,.ct,.sg{content-visibility:auto;contain-intrinsic-size:auto 600px}
 @media(max-width:900px){.pf{grid-template-columns:1fr}.hb{flex-direction:column;align-items:flex-start}.scroll{display:none}}
 
-
 /* ===== Portfolio polish: dual app showcase, responsive settings, accessibility ===== */
-.appmark{
-  width:clamp(82px,10vw,120px);aspect-ratio:1;border-radius:26px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;isolation:isolate;
-  color:#fff;box-shadow:0 18px 44px #0003,inset 0 1px #ffffff45;
-  font-family:var(--fb);flex:none
-}
-.appmark::before,.appmark::after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;z-index:-1}
-.appmark::before{width:145%;aspect-ratio:1;right:-58%;top:-50%}
-.appmark::after{width:100%;aspect-ratio:1;left:-48%;bottom:-62%}
-.appmark span{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;letter-spacing:-.08em;line-height:1}
-.appmark i{font-style:normal;font-size:.64rem;letter-spacing:.22em;margin-top:7px}
-.fss-mark{background:linear-gradient(145deg,#ff8b42,#e23c22 55%,#6d1d27)}
-.moksh-mark{background:linear-gradient(145deg,#2bc5a0,#087f87 58%,#123d62)}
 .moksh-card{margin-top:18px}
 .app-note{font-size:.82rem;color:var(--mut)}
-.moksh-visual{background:radial-gradient(circle at 25% 25%,#2bc5a0,#087f87 50%,#123d62)}
-.moksh-visual b{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em}
 .pi .hl{align-items:center}
 .pf+.pf{margin-top:18px}
 .menu{overscroll-behavior:contain}
@@ -226,7 +188,6 @@ footer{display:flex;justify-content:space-between;margin-top:clamp(70px,12vw,150
 @media(max-width:600px){
   .menu{position:fixed;top:74px;right:12px;left:12px;width:auto;max-height:calc(100svh - 92px);overflow:auto}
   .pf{gap:18px}
-  .appmark{width:76px;border-radius:20px}
   .moksh-card .hl{align-items:flex-start}
 }
 @media(hover:none){.cur{display:none}}
