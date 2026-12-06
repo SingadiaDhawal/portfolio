@@ -12,155 +12,22 @@ const DEF = {
   projects: 'scroll',
   cursor: 'on',
   grain: 'on',
-  motion: 'on',
-  custom: ''
+  motion: 'on'
 };
 
-let S = { ...DEF };
-try {
-  S = { ...DEF, ...JSON.parse(localStorage.getItem('ds-v2') || '{}') };
-} catch (e) {}
-
+const S = { ...DEF };
 const mq = matchMedia('(prefers-color-scheme: dark)');
 
-/* ===== Lazy-load extra fonts only when needed ===== */
-const FONTS = {
-  grotesk: 'Bricolage+Grotesque:opsz,wght@12..96,800',
-  serif: 'Fraunces:opsz,wght@9..144,700',
-  syne: 'Syne:wght@800',
-  mono: 'JetBrains+Mono:wght@400;700'
-};
-const loaded = {};
-
-function loadFont(k) {
-  if (!FONTS[k] || loaded[k]) return;
-  loaded[k] = 1;
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = `https://fonts.googleapis.com/css2?family=${FONTS[k]}&display=swap`;
-  document.head.appendChild(l);
-}
-
-/* ===== Settings ===== */
+/* ===== Apply defaults ===== */
 function apply() {
-  loadFont(S.font);
   ['theme', 'style', 'font', 'radius', 'projects', 'cursor', 'grain', 'motion'].forEach((k) => {
     root.dataset[k] = S[k];
   });
   root.dataset.mode = S.mode === 'auto' ? (mq.matches ? 'dark' : 'light') : S.mode;
-
-  if (S.custom) {
-    const h = S.custom.slice(1);
-    const l =
-      (.299 * parseInt(h.slice(0, 2), 16) +
-        .587 * parseInt(h.slice(2, 4), 16) +
-        .114 * parseInt(h.slice(4), 16)) /
-      255;
-    root.style.setProperty('--a', S.custom);
-    root.style.setProperty('--a2', `color-mix(in srgb,${S.custom} 70%,#fff)`);
-    root.style.setProperty('--on', l > 0.55 ? '#0a0a0a' : '#fff');
-  } else {
-    ['--a', '--a2', '--on'].forEach((p) => root.style.removeProperty(p));
-  }
-
-  $$('.o[data-k]').forEach((g) => {
-    $$('button', g).forEach((b) => b.classList.toggle('on', b.dataset.v === S[g.dataset.k]));
-  });
-  $$('.tg button').forEach((b) => b.classList.toggle('on', S[b.dataset.t] === 'on'));
-
-  try {
-    localStorage.setItem('ds-v2', JSON.stringify(S));
-  } catch (e) {}
-
   measure();
 }
 
-$$('.o[data-k]').forEach((g) => {
-  g.onclick = (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    S[g.dataset.k] = b.dataset.v;
-    if (g.dataset.k === 'theme') S.custom = '';
-    apply();
-  };
-});
-
-$$('.tg button').forEach((b) => {
-  b.onclick = () => {
-    S[b.dataset.t] = S[b.dataset.t] === 'on' ? 'off' : 'on';
-    apply();
-  };
-});
-
-const accentInput = $('#accent');
-if (accentInput) {
-  accentInput.oninput = (e) => {
-    S.custom = e.target.value;
-    apply();
-  };
-}
-
-const accOffBtn = $('#accOff');
-if (accOffBtn) {
-  accOffBtn.onclick = () => {
-    S.custom = '';
-    apply();
-  };
-}
-
-const resetBtn = $('#reset');
-if (resetBtn) {
-  resetBtn.onclick = () => {
-    S = { ...DEF };
-    apply();
-  };
-}
-
 mq.onchange = () => S.mode === 'auto' && apply();
-
-const gear = $('#gear');
-const menu = $('#menu');
-const toggle = (o) => {
-  if (!gear || !menu) return;
-  menu.classList.toggle('open', o);
-  gear.setAttribute('aria-expanded', String(o));
-};
-
-if (gear && menu) {
-  gear.onclick = (e) => {
-    e.stopPropagation();
-    Object.keys(FONTS).forEach((k) => setTimeout(() => loadFont(k), 0));
-    toggle(!menu.classList.contains('open'));
-  };
-
-  gear.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      toggle(true);
-      const first = $('.menu button');
-      first && first.focus();
-    }
-  });
-
-  menu.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && menu.classList.contains('open')) {
-      const items = $$('button,input', menu).filter((x) => !x.disabled);
-      if (!items.length) return;
-      if (e.shiftKey && document.activeElement === items[0]) {
-        e.preventDefault();
-        items[items.length - 1].focus();
-      } else if (!e.shiftKey && document.activeElement === items[items.length - 1]) {
-        e.preventDefault();
-        items[0].focus();
-      }
-    }
-  });
-}
-
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.setwrap')) toggle(false);
-});
-addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
 
 /* ===== Split text / word reveal ===== */
 $$('.split').forEach((el) => {
@@ -255,7 +122,7 @@ $$('.rh').forEach((b) => {
   };
 });
 
-/* ===== Copy email + shortcuts ===== */
+/* ===== Copy email + mode shortcut ===== */
 const toast = $('#toast');
 function say(t) {
   if (!toast) return;
@@ -284,9 +151,6 @@ addEventListener('keydown', (e) => {
     S.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
     apply();
     say(S.mode + ' mode');
-  }
-  if (e.key === 's' && menu) {
-    toggle(!menu.classList.contains('open'));
   }
 });
 
@@ -334,7 +198,7 @@ addEventListener('resize', () => {
 }, { passive: true });
 addEventListener('load', measure);
 
-/* ===== Pointer: cursor, magnetic, card parallax ===== */
+/* ===== Pointer: cursor & magnetic ===== */
 const cur = $('#cur');
 let mx = innerWidth / 2;
 let my = innerHeight / 2;
@@ -352,15 +216,6 @@ addEventListener('mousemove', (e) => {
   if (m) {
     const r = m.getBoundingClientRect();
     m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px,${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-  }
-  const pc = e.target.closest('.pc');
-  if (pc) {
-    const v = $('.vis', pc);
-    if (v) {
-      const r = v.getBoundingClientRect();
-      v.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-      v.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-    }
   }
 });
 
