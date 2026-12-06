@@ -1,6 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const DEF={theme:'ember',mode:'dark',style:'editorial',font:'bold',radius:'soft',projects:'scroll',filter:'color',cursor:'on',grain:'on',motion:'on',custom:''};
+const DEF={theme:'ember',mode:'dark',style:'editorial',font:'bold',radius:'soft',projects:'scroll',cursor:'on',grain:'on',motion:'on',custom:''};
 let S={...DEF};
 try{S={...DEF,...JSON.parse(localStorage.getItem('ds-v2')||'{}')}}catch(e){}
 const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -11,7 +11,7 @@ function loadFont(k){if(!FONTS[k]||loaded[k])return;loaded[k]=1;const l=document
 /* ===== Settings ===== */
 function apply(){
   loadFont(S.font);
-  ['theme','style','font','radius','projects','filter','cursor','grain','motion'].forEach(k=>root.dataset[k]=S[k]);
+  ['theme','style','font','radius','projects','cursor','grain','motion'].forEach(k=>root.dataset[k]=S[k]);
   root.dataset.mode=S.mode==='auto'?(mq.matches?'dark':'light'):S.mode;
   if(S.custom){
     const h=S.custom.slice(1),l=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4),16))/255;
@@ -89,11 +89,11 @@ function measure(){
 }
 addEventListener('resize',()=>{mqs.forEach(m=>m.half=0);measure()},{passive:true});addEventListener('load',measure);
 
-/* ===== Pointer: cursor, magnetic, hero + card parallax ===== */
+/* ===== Pointer: cursor, magnetic, card parallax ===== */
 const cur=$('#cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('mousemove',e=>{
   mx=e.clientX;my=e.clientY;
-  cur.classList.toggle('big',!!e.target.closest('a,button,.ph,.pc,input'));
+  cur.classList.toggle('big',!!e.target.closest('a,button,.pc,input'));
   const m=e.target.closest('[data-mag]');
   $$('[data-mag]').forEach(b=>b!==m&&(b.style.transform=''));
   if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.3}px)`}
@@ -102,7 +102,7 @@ addEventListener('mousemove',e=>{
 });
 
 /* ===== Main loop ===== */
-const bar=$('#bar'),hp=$('#hp'),mqs=$$('.mq').map(el=>({el,dir:+el.dataset.dir,x:0,half:0}));
+const bar=$('#bar'),mqs=$$('.mq').map(el=>({el,dir:+el.dataset.dir,x:0,half:0}));
 let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
 function loop(){
   requestAnimationFrame(loop);
@@ -115,7 +115,6 @@ function loop(){
   const r=lead.getBoundingClientRect(),p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1);
   words.forEach((w,i)=>w.classList.toggle('on',i<p*words.length*1.05));
   if(off)return;
-  hp.style.transform=`translateY(${Math.min(y,innerHeight)*.14}px)`;
   if(hOn){
     const hr=hs.getBoundingClientRect(),pr=clamp(-hr.top/(hs.offsetHeight-innerHeight),0,1),t=pr*(ht.scrollWidth-innerWidth);
     hx+=(t-hx)*.09;ht.style.transform=`translateX(${-hx}px)`;
